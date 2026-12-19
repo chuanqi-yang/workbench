@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Workspace</title>
+<meta name="theme-color" content="#2f4bd8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workspace">
+<style>
+:root{--bg:#e9eef2;--fg:#0f1b26;--mut:#5d6b78;--card:#fff;--line:#d3dbe2;--ac:#2f4bd8;--on:#fff;--hl:#ffe14d;--hf:#0f1b26}
+@media(prefers-color-scheme:dark){:root{--bg:#0e141a;--fg:#e8eef3;--mut:#93a1ae;--card:#17202a;--line:#27333f;--ac:#8aa4ff;--on:#0e141a;--hl:#ffd84d;--hf:#0e141a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,.hero{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.1rem;margin:.2em 0 .6em}
+button,input,select{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,#ed:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,select{border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:8px;min-width:0}
+form button{background:var(--ac);color:var(--on);border-color:transparent;font-weight:600}
+.ghost{background:none}.x{border:0;background:none;color:var(--mut);padding:4px 8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1}
+.mut,small{color:var(--mut)}a{color:var(--ac)}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;padding:8px 16px;border-radius:6px;white-space:nowrap;color:var(--mut);font-weight:600}
+nav button.on{background:var(--hl);color:var(--hf)}
+section{display:none;padding:20px 18px 40px;max-width:1040px;margin:auto}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.hero{font-size:clamp(2.8rem,11vw,6rem);margin:.3em 0 0;line-height:.98}
+.tag{font-size:1.15rem;margin:.5em 0 1.6em;max-width:36ch}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.tile{text-align:left;padding:16px;display:flex;flex-direction:column;gap:4px}.tile span{color:var(--mut);font-size:.9rem}.tile:hover{border-color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+#tl{list-style:none;padding:0;margin:12px 0}
+#tl li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+#tl li.d span{text-decoration:line-through;color:var(--mut)}
+#tl input{width:20px;height:20px;accent-color:var(--ac);vertical-align:middle;margin-right:8px}
+.tm{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}.tm small{display:block}
+.clk{font:700 2.4rem ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}
+.g .h{text-align:center;color:var(--mut);font-size:.8rem;font-style:normal}
+.dy{aspect-ratio:1;padding:2px;position:relative}
+.dy.t{border:2px solid var(--ac);font-weight:700}
+.dy.s{background:var(--hl);color:var(--hf);border-color:var(--hl)}
+.dy u{position:absolute;bottom:6px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}
+.ev{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.drop{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px;text-align:center;cursor:pointer;color:var(--mut)}
+.nl{display:grid;grid-template-columns:280px 1fr;height:calc(100dvh - 130px);min-height:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.nl aside{border-right:1px solid var(--line);overflow:auto}
+.nl .bar{display:flex;gap:8px;padding:10px;position:sticky;top:0;background:var(--card)}.bar input{flex:1}
+.ni{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.ni span{display:block;color:var(--mut);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni.on{background:var(--hl);color:var(--hf)}.ni.on span{color:inherit;opacity:.8}
+.ed{display:flex;flex-direction:column;min-width:0}
+.tb{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line)}.tb .bk{display:none}
+#ed{flex:1;overflow:auto;padding:18px;outline:0}
+#ed:empty:before{content:attr(placeholder);color:var(--mut)}
+#ed img{max-width:100%;border-radius:6px}
+#splash{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;padding:24px;transition:opacity .5s}
+#splash.x{opacity:0}#splash h1{font-size:clamp(2rem,9vw,4rem);margin:0}
+#splash i{display:block;width:180px;height:6px;margin-top:18px;background:var(--line);overflow:hidden}
+#splash i:after{content:"";display:block;height:100%;background:var(--hl);animation:l 1.5s ease forwards}
+@keyframes l{from{width:0}to{width:100%}}
+@media(prefers-reduced-motion:reduce){#splash,#splash i:after{transition:none;animation:none}#splash i:after{width:100%}}
+@media(max-width:720px){.two{grid-template-columns:1fr}.nl{grid-template-columns:1fr}.nl .ed{display:none}.nl.open aside{display:none}.nl.open .ed{display:flex}.tb .bk{display:block}}
+</style></head><body>
+<div id="splash"><div><h1 id="sn"></h1><p class="mut">Opening your workspace…</p><i></i></div></div>
+<nav id="nav"><button data-t="home">Home</button><button data-t="notes">Notes</button><button data-t="focus">Focus</button><button data-t="cal">Calendar</button><button data-t="files">Files</button></nav>
+<section id="home"></section>
+<section id="notes"><div class="nl" id="nl">
+<aside><div class="bar"><input id="q" placeholder="Search notes" aria-label="Search notes"><button id="nn" aria-label="New note">＋</button></div><div id="nlist"></div></aside>
+<div class="ed"><div class="tb"><button class="bk" id="nb">‹ Notes</button><button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="insertUnorderedList">•</button><button data-c="h">H</button><button id="ni" aria-label="Add image">Image</button><button id="nd" aria-label="Delete note">Delete</button><input type="file" id="nf" accept="image/*" multiple hidden></div>
+<div id="ed" contenteditable="false" placeholder="Select a note, or tap ＋ to start one."></div></div></div></section>
+<section id="focus"><div class="two">
+<div class="card"><h2>Tasks</h2><form id="tf" class="row"><input id="ti" placeholder="Add a task" required><button>Add</button></form><ul id="tl"></ul><button id="tc" class="ghost">Clear completed</button></div>
+<div class="card"><h2>Timers</h2><form id="mf" class="row"><input id="mn" placeholder="Label"><input id="mm" type="number" min="0" step="any" placeholder="Minutes (blank = stopwatch)"><button>Add</button></form><div id="ml"></div></div></div></section>
+<section id="cal"><div class="card"><div class="row"><button id="cp" aria-label="Previous month">‹</button><h2 id="ct" style="flex:1;text-align:center;margin:0"></h2><select id="cy" aria-label="Year"></select><button id="cn" aria-label="Next month">›</button><button id="cj" class="ghost">Today</button></div><div class="g" id="cg"></div></div><div class="card" id="cd"></div></section>
+<section id="files"><div class="card"><label class="drop">Choose PDFs, text files or anything else to keep on this device<input type="file" id="fi" multiple hidden></label><p id="fs" class="mut"></p><div id="fl"></div></div></section>
+<script>
+const $=s=>document.querySelector(s);
+/* Edit this block: it fills the Home page. */
+const ME={name:'Your Name',tag:'Student, maker and note-taker.',
+about:'Hi, I’m … Write a few lines about yourself here.',
+why:'I built this site to keep my everyday study tools in one place: private, offline and free.',
+links:[['Email','mailto:you@example.com'],['GitHub','https://github.com/your-username']]};
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const db=new Promise((ok,no)=>{const r=indexedDB.open('workspace',1);r.onupgradeneeded=()=>{r.result.createObjectStore('notes',{keyPath:'id'});r.result.createObjectStore('files',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=no});
+const tx=async(s,m,f)=>{const d=await db;return new Promise((ok,no)=>{const t=d.transaction(s,m),q=f(t.objectStore(s));t.oncomplete=()=>ok(q&&q.result);t.onerror=no})};
+const all=s=>tx(s,'readonly',o=>o.getAll()),put=(s,v)=>tx(s,'readwrite',o=>o.put(v)),del=(s,k)=>tx(s,'readwrite',o=>o.delete(k));
+/* Tabs */
+const T=['home','notes','focus','cal','files'];
+function go(t){if(!T.includes(t))t='home';T.forEach(x=>{$('#'+x).classList.toggle('on',x==t);$('[data-t="'+x+'"]').classList.toggle('on',x==t)});history.replaceState(null,'','#'+t);scrollTo(0,0)}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)};
+/* Home */
+document.title=ME.name+' · Workspace';$('#sn').textContent=ME.name;
+$('#home').innerHTML=`<h1 class="hero">${esc(ME.name)}</h1><p class="tag">${esc(ME.tag)}</p>
+<div class="card"><h2>About</h2><p>${esc(ME.about)}</p><h2>Why this site exists</h2><p>${esc(ME.why)}</p></div>
+<h2>Tools</h2><div class="tiles">${[['notes','Notes','A private notebook with search and images.'],['focus','Focus','A task checklist with stopwatches and timers.'],['cal','Calendar','Every month to 2030, with your own events.'],['files','Files','Keep PDFs and text files on this device.']].map(x=>`<button class="tile" data-go="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>
+<div class="card"><h2>Contact</h2><p>${ME.links.map(l=>`<a href="${esc(l[1])}">${esc(l[0])}</a>`).join(' &nbsp; ')}</p></div>
+<p class="mut">Everything you save stays on your device. Nothing is uploaded.</p>`;
+$('#home').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};
+try{if(sessionStorage.getItem('s'))$('#splash').remove();else{sessionStorage.setItem('s',1);setTimeout(()=>{$('#splash').classList.add('x');setTimeout(()=>$('#splash').remove(),500)},1600)}}catch(e){$('#splash').remove()}
+/* Notes */
+let notes=[],cur=null,st;const ed=$('#ed');
+const nload=async()=>{notes=(await all('notes')).sort((a,b)=>b.t-a.t);nlist()};
+function nlist(){const q=$('#q').value.toLowerCase();$('#nlist').innerHTML=notes.filter(n=>(n.title+n.prev).toLowerCase().includes(q)).map(n=>`<div class="ni${cur&&cur.id==n.id?' on':''}" data-id="${n.id}"><b>${esc(n.title)}</b><span>${new Date(n.t).toLocaleDateString()} · ${esc(n.prev)}</span></div>`).join('')||'<p class="mut" style="padding:14px">No notes yet. Tap ＋ to start one.</p>'}
+function nopen(n){cur=n;ed.innerHTML=n.html;ed.contentEditable=true;$('#nl').classList.add('open');nlist()}
+async function nnew(){const n={id:uid(),html:'',title:'New Note',prev:'',t:Date.now()};notes.unshift(n);await put('notes',n);nopen(n);ed.focus()}
+function nsave(){if(!cur)return;clearTimeout(st);st=setTimeout(async()=>{const L=ed.innerText.split('\n').map(s=>s.trim()).filter(Boolean);Object.assign(cur,{html:ed.innerHTML,title:L[0]||'New Note',prev:L[1]||'No additional text',t:Date.now()});notes.sort((a,b)=>b.t-a.t);await put('notes',cur);nlist()},400)}
+const shrink=async f=>{const u=URL.createObjectURL(f),i=new Image();i.src=u;await i.decode();const s=Math.min(1,1400/i.width),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);return c.toDataURL('image/jpeg',.85)};
+async function ins(f){if(!cur)return;const u=await shrink(f);ed.focus();const r=getSelection();if(!ed.contains(r.anchorNode)){const g=document.createRange();g.selectNodeContents(ed);g.collapse(false);r.removeAllRanges();r.addRange(g)}document.execCommand('insertImage',false,u);nsave()}
+$('#nlist').onclick=e=>{const d=e.target.closest('.ni');if(d)nopen(notes.find(n=>n.id==d.dataset.id))};
+$('#q').oninput=nlist;$('#nn').onclick=nnew;$('#nb').onclick=()=>$('#nl').classList.remove('open');
+$('#nd').onclick=async()=>{if(cur&&confirm('Delete this note?')){await del('notes',cur.id);notes=notes.filter(n=>n!=cur);cur=null;ed.innerHTML='';ed.contentEditable=false;$('#nl').classList.remove('open');nlist()}};
+const tb=document.querySelector('.tb');tb.onmousedown=e=>{if(e.target.closest('button'))e.preventDefault()};
+tb.onclick=e=>{const c=e.target.closest('[data-c]');if(!c||!cur)return;c.dataset.c=='h'?document.execCommand('formatBlock',false,'h2'):document.execCommand(c.dataset.c);nsave()};
+$('#ni').onclick=()=>{if(cur)$('#nf').click()};$('#nf').onchange=async e=>{for(const f of e.target.files)await ins(f);e.target.value=''};
+ed.oninput=nsave;ed.onpaste=e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f){e.preventDefault();ins(f)}};
+/* Focus: tasks and timers */
+let tasks=LS('tasks',[]),tm=LS('timers',[]);
+function trender(){$('#tl').innerHTML=tasks.map(t=>`<li class="${t.d?'d':''}"><label><input type="checkbox" data-id="${t.id}" ${t.d?'checked':''}><span>${esc(t.t)}</span></label><button class="x" data-x="${t.id}" aria-label="Delete task">✕</button></li>`).join('')||'<li class="mut">No tasks yet. Add your first one above.</li>'}
+$('#tf').onsubmit=e=>{e.preventDefault();const v=$('#ti').value.trim();if(!v)return;tasks.push({id:uid(),t:v,d:0});$('#ti').value='';SV('tasks',tasks);trender()};
+$('#tl').onclick=e=>{const c=e.target.closest('input'),x=e.target.closest('[data-x]');if(c)tasks.find(t=>t.id==c.dataset.id).d=c.checked?1:0;else if(x)tasks=tasks.filter(t=>t.id!=x.dataset.x);else return;SV('tasks',tasks);trender()};
+$('#tc').onclick=()=>{tasks=tasks.filter(t=>!t.d);SV('tasks',tasks);trender()};
+const fmt=ms=>{const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+const el=t=>t.a+(t.s?Date.now()-t.s:0);
+const beep=()=>{try{const c=new(window.AudioContext||webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},700);navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}};
+function mrender(){$('#ml').innerHTML=tm.map(t=>`<div class="tm"><div><b>${esc(t.n)}</b><small>${t.D?'Timer, '+Math.round(t.D/6000)/10+' min':'Stopwatch'}</small></div><div class="clk" data-c="${t.id}"></div><div class="row"><button data-a="p" data-id="${t.id}">${t.s?'Pause':'Start'}</button><button class="ghost" data-a="r" data-id="${t.id}">Reset</button><button class="x" data-a="x" data-id="${t.id}" aria-label="Delete timer">✕</button></div></div>`).join('')||'<p class="mut">Add a stopwatch, or enter minutes for a countdown timer.</p>';tick()}
+function tick(){tm.forEach(t=>{const e=el(t);if(t.D&&t.s&&e>=t.D){t.a=t.D;t.s=0;SV('timers',tm);beep();mrender();return}const c=document.querySelector('[data-c="'+t.id+'"]');if(c)c.textContent=fmt(t.D?Math.max(0,t.D-e):e)})}
+$('#mf').onsubmit=e=>{e.preventDefault();const m=parseFloat($('#mm').value);tm.push({id:uid(),n:$('#mn').value.trim()||'Timer',D:m>0?m*60000:0,a:0,s:0});$('#mn').value=$('#mm').value='';SV('timers',tm);mrender()};
+$('#ml').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const t=tm.find(t=>t.id==b.dataset.id),a=b.dataset.a;if(a=='p'){if(t.s){t.a+=Date.now()-t.s;t.s=0}else{if(t.D&&t.a>=t.D)t.a=0;t.s=Date.now()}}else if(a=='r'){t.a=0;t.s=0}else tm=tm.filter(x=>x!=t);SV('timers',tm);mrender()};
+setInterval(tick,250);
+/* Calendar */
+const ev=LS('events',{}),now=new Date(),MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+let cy=now.getFullYear(),cm=now.getMonth(),sel=null;
+const key=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+$('#cy').innerHTML=Array.from({length:31},(_,i)=>`<option>${2000+i}</option>`).join('');
+function crender(){$('#cy').value=cy;$('#ct').textContent=MN[cm];const f=new Date(cy,cm,1).getDay(),n=new Date(cy,cm+1,0).getDate(),tk=key(now.getFullYear(),now.getMonth(),now.getDate());let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<i class="h">${d}</i>`).join('');for(let i=0;i<f;i++)h+='<i></i>';for(let d=1;d<=n;d++){const k=key(cy,cm,d);h+=`<button class="dy${k==tk?' t':''}${k==sel?' s':''}" data-k="${k}">${d}${ev[k]&&ev[k].length?'<u></u>':''}</button>`}$('#cg').innerHTML=h;drender()}
+function drender(){const c=$('#cd');if(!sel){c.innerHTML='<p class="mut">Select a day to see or add events.</p>';return}const [y,m,d]=sel.split('-').map(Number),L=(ev[sel]||[]).sort((a,b)=>(a.m||'').localeCompare(b.m||''));c.innerHTML=`<h2>${new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</h2>${L.map(e=>`<div class="ev"><span>${e.m?'<b>'+esc(e.m)+'</b> ':''}${esc(e.t)}</span><button class="x" data-x="${e.id}" aria-label="Delete event">✕</button></div>`).join('')||'<p class="mut">No events on this day.</p>'}<form id="ef" class="row" style="margin-top:12px"><input id="et" type="time" style="flex:0 0 auto"><input id="etx" placeholder="Add an event" required><button>Add</button></form>`}
+const step=d=>{let m=cm+d,y=cy;if(m<0){m=11;y--}if(m>11){m=0;y++}if(y<2000||y>2030)return;cm=m;cy=y;crender()};
+$('#cp').onclick=()=>step(-1);$('#cn').onclick=()=>step(1);$('#cy').onchange=e=>{cy=+e.target.value;crender()};
+$('#cj').onclick=()=>{cy=now.getFullYear();cm=now.getMonth();sel=key(cy,cm,now.getDate());crender()};
+$('#cg').onclick=e=>{const b=e.target.closest('.dy');if(b){sel=b.dataset.k;crender()}};
+$('#cd').onsubmit=e=>{e.preventDefault();(ev[sel]=ev[sel]||[]).push({id:uid(),m:$('#et').value,t:$('#etx').value.trim()});SV('events',ev);crender()};
+$('#cd').onclick=e=>{const x=e.target.closest('[data-x]');if(!x)return;ev[sel]=ev[sel].filter(v=>v.id!=x.dataset.x);if(!ev[sel].length)delete ev[sel];SV('events',ev);crender()};
+/* Files */
+const sz=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+async function frender(){const L=(await all('files')).sort((a,b)=>b.t-a.t);$('#fl').innerHTML=L.map(f=>`<div class="ev"><span><b>${esc(f.name)}</b> <small>${sz(f.size)} · ${new Date(f.t).toLocaleDateString()}</small></span><span class="row"><button data-o="${f.id}">Open</button><button class="ghost" data-d="${f.id}">Save</button><button class="x" data-x="${f.id}" aria-label="Delete file">✕</button></span></div>`).join('')||'<p class="mut">No files yet. Choose some above.</p>';try{const e=await navigator.storage.estimate();$('#fs').textContent='Using '+sz(e.usage)+' on this device.'}catch(x){}}
+$('#fi').onchange=async e=>{for(const f of e.target.files)await put('files',{id:uid(),name:f.name,type:f.type,size:f.size,t:Date.now(),blob:f});e.target.value='';frender()};
+$('#fl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.o||b.dataset.d||b.dataset.x,f=(await all('files')).find(f=>f.id==id);if(!f)return;if(b.dataset.x){if(confirm('Delete '+f.name+'?')){await del('files',id);frender()}return}const u=URL.createObjectURL(f.blob);if(b.dataset.o)window.open(u,'_blank');else{const a=document.createElement('a');a.href=u;a.download=f.name;a.click()}setTimeout(()=>URL.revokeObjectURL(u),60000)};
+/* Start */
+trender();mrender();crender();nload().catch(()=>{});frender().catch(()=>{});go(location.hash.slice(1));
+try{navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
